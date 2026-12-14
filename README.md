@@ -2,7 +2,7 @@
 
 Publishing ideas that would have stayed silent.
 
-Live site: https://firstsong-press.vercel.app/
+Live site: https://www.firstsongpress.com/
 
 Firstsong is a publishing house under Convergent Consulting Group, LLC. This repository contains the public website: a static site on Vercel with one serverless contact endpoint (`api/contact.js`) that delivers inquiry-form messages by email through Resend.
 

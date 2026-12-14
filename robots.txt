@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://firstsong-press.vercel.app/sitemap.xml
+Sitemap: https://www.firstsongpress.com/sitemap.xml

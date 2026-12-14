@@ -131,3 +131,98 @@ test('homepage text is accessible without JavaScript and contact wiring is retai
   assert.match(endpoint, /https:\/\/api\.resend\.com\/emails/);
   assert.match(endpoint, /brian@swingarmstudios\.com/);
 });
+
+
+test('intake asks for a project stage and the book or idea message; Brian reviews fit', () => {
+  const home = read('index.html'), terms = read('terms.html'), endpoint = read('api/contact.js');
+  assert.match(home, /<select name="manuscript" required>/);
+  for (const stage of ['Finished manuscript','Rough draft','Sermons or sermon series','Idea or outline']) {
+    assert.ok(home.includes('<option>' + stage + '</option>'));
+  }
+  assert.match(home, /<textarea name="message" maxlength="5000" minlength="10" required/);
+  assert.match(home, /About your book or idea and its message/);
+  assert.match(home, /Brian reviews every book and idea for fit with Firstsong/);
+  assert.match(home, /inquiry does not guarantee publication/);
+  assert.match(terms, /Reviewing projects for fit/);
+  assert.match(terms, /Firstsong may decline a project that is not a fit for the house/);
+  assert.match(endpoint, /'Manuscript: '\+\(manuscript\|\|'Not provided'\)/);
+  assert.match(endpoint, /'Message:',message/);
+  assert.match(home, /<form id="inquiry" action="\/api\/contact" method="post"/);
+});
+
+test('success popup is accessible and requires an explicit successful response', async () => {
+  const html = read('index.html');
+  assert.match(html, /<dialog id="successDialog"[^>]*aria-labelledby="successTitle"[^>]*aria-describedby="successDescription"/);
+  assert.match(html, /<h2 id="successTitle">Thanks for your submission\.<\/h2>/);
+  assert.match(html, /<p id="successDescription">Your message was sent to Firstsong\.<\/p>/);
+  assert.match(html, /<button[^>]*id="successClose"[^>]*autofocus>Close<\/button>/);
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)?.[1];
+  assert.ok(script, 'inline contact form script');
+  const { runInNewContext } = await import('node:vm');
+  const fixtures = [
+    { name: 'confirmed', response: { ok: true, body: { ok: true } }, opens: 1, status: 'ok', resets: 1 },
+    { name: 'HTTP error', response: { ok: false, body: { ok: false } }, opens: 0, status: 'err', resets: 0 },
+    { name: 'rejected', response: { ok: true, body: { ok: false } }, opens: 0, status: 'err', resets: 0 },
+    { name: 'missing acknowledgment', response: { ok: true, body: {} }, opens: 0, status: 'err', resets: 0 },
+  ];
+  for (const fixture of fixtures) {
+    const events = {}, dialogEvents = {}, closeEvents = {}, sent = [];
+    let opened = 0, resets = 0, closed = 0, focused = 0;
+    const status = { className: '', textContent: '' };
+    const button = { disabled: false, textContent: 'Send inquiry', focus() { focused++; } };
+    const dialog = {
+      showModal() { opened++; },
+      close() { closed++; },
+      addEventListener(kind, fn) { dialogEvents[kind] = fn; },
+      getBoundingClientRect() { return { left: 100, top: 100, right: 500, bottom: 450 }; },
+    };
+    const closeButton = { addEventListener(kind, fn) { closeEvents[kind] = fn; } };
+    const form = {
+      action: '/api/contact',
+      addEventListener(kind, fn) { events[kind] = fn; },
+      checkValidity() { return true; },
+      reset() { resets++; },
+      reportValidity() {},
+    };
+    const elements = { year: { textContent: '' }, inquiry: form, status, send: button, successDialog: dialog, successClose: closeButton };
+    const submitted = {
+      name: 'Sample Author', email: 'sample@example.test', phone: '',
+      package: 'Not sure yet', manuscript: 'Idea or outline',
+      message: 'An overview of a book idea and its message.', website: '',
+    };
+    class FakeFormData { entries() { return Object.entries(submitted)[Symbol.iterator](); } }
+    const context = {
+      document: { getElementById(id) { return elements[id]; }, querySelectorAll() { return []; } },
+      window: {}, Date, FormData: FakeFormData,
+      fetch: async (url, init) => {
+        sent.push({ url, init });
+        return { ok: fixture.response.ok, json: async () => fixture.response.body };
+      },
+    };
+    runInNewContext(script, context);
+    assert.equal(opened, 0, fixture.name + ' popup closed before submit');
+    await events.submit({ preventDefault() {} });
+    assert.equal(opened, fixture.opens, fixture.name + ' popup only for success');
+    assert.equal(status.className, 'status ' + fixture.status, fixture.name + ' correct status');
+    assert.equal(resets, fixture.resets, fixture.name + ' form reset');
+    assert.equal(button.disabled, false, fixture.name + ' submit button reenabled');
+    assert.equal(sent.length, 1, fixture.name + ' one request');
+    assert.equal(sent[0].url, '/api/contact', fixture.name + ' existing endpoint');
+    const data = JSON.parse(sent[0].init.body);
+    assert.equal(data.manuscript, 'Idea or outline', fixture.name + ' project stage submitted');
+    assert.equal(data.message, submitted.message, fixture.name + ' message submitted');
+    if (fixture.opens) {
+      assert.equal(status.textContent, 'Your message was sent to Firstsong.');
+      closeEvents.click();
+      assert.equal(closed, 1, 'close button dismisses popup');
+      dialogEvents.close();
+      assert.equal(focused, 1, 'focus returns to send button');
+      dialogEvents.click({ clientX: 0, clientY: 0 });
+      assert.equal(closed, 2, 'outside click dismisses popup');
+      dialogEvents.click({ clientX: 200, clientY: 200 });
+      assert.equal(closed, 2, 'inside click does not dismiss popup');
+    } else {
+      assert.match(status.textContent, /could not be sent/);
+    }
+  }
+});

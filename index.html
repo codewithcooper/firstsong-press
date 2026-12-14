@@ -46,7 +46,10 @@ h1{font-size:clamp(2.9rem,6.2vw,5.2rem);margin:0 0 1.4rem;max-width:11ch}h1 em{c
 .founder{max-width:820px}.byline{margin-top:2rem;padding-top:1.2rem;border-top:2px solid var(--ink);color:var(--muted)}.byline strong{color:var(--ink);font-family:Georgia,serif;font-size:1.2rem;font-weight:500}
 .faq{max-width:820px;margin-top:2.5rem}details{border-top:1px solid var(--line);padding:1.25rem 0}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--ink);font-size:1.3rem;line-height:1}details[open] summary::after{content:"–"}details p{color:var(--muted);margin:.8rem 0 0;max-width:68ch}
 .contact{color:#ffffff;background:var(--night)}.contact .eyebrow{color:#a3a3a3}.contact .lead{color:#d4d4d4}.contact a{color:#ffffff;text-decoration-color:var(--amber);text-underline-offset:3px}
-.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:start}form{background:#ffffff;color:var(--ink);border-radius:var(--radius);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}label{display:grid;gap:.4rem;font-weight:650;font-size:.92rem}.full{grid-column:1/-1}input,select,textarea{width:100%;padding:.8rem .9rem;border:1px solid #d4d4d4;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}textarea{min-height:130px;resize:vertical}.form-note{grid-column:1/-1;color:var(--muted);font-size:.88rem;margin:0}.form-note a{color:var(--ink)}form .btn{grid-column:1/-1;width:100%}.status{grid-column:1/-1;margin:0;font-size:.95rem}.status:empty{display:none}.status.ok{color:#166534}.status.err{color:#b91c1c}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3.5rem;align-items:start}form{background:#ffffff;color:var(--ink);border-radius:var(--radius);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}label{display:grid;gap:.4rem;font-weight:650;font-size:.92rem}.full{grid-column:1/-1}input,select,textarea{width:100%;padding:.8rem .9rem;border:1px solid #d4d4d4;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}textarea{min-height:130px;resize:vertical}.form-note{grid-column:1/-1;color:var(--muted);font-size:.88rem;margin:0}.form-note a{color:var(--ink)}form .btn{grid-column:1/-1;width:100%}.status{grid-column:1/-1;margin:0;font-size:.95rem}.status:empty{display:none}.status.ok{color:#166534}.status.err{color:#b91c1c}
+.success-dialog{width:min(440px,calc(100% - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;margin:auto;padding:2rem;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.success-dialog::backdrop{background:rgba(0,0,0,.72)}.success-dialog h2{font-size:clamp(1.8rem,5vw,2.3rem);max-width:none}.success-dialog p:not(.eyebrow){color:var(--muted)}.success-dialog .btn{width:100%;margin-top:.7rem}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{background:var(--night);color:#a3a3a3;padding:3rem 0;border-top:1px solid rgba(255,255,255,.14)}.foot{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;align-items:baseline;justify-content:space-between}.foot .brand-name{color:#ffffff;font-size:1.3rem}.foot p{margin:.4rem 0 0;font-size:.92rem}.foot-links{display:flex;flex-wrap:wrap;gap:1.6rem}.foot-links a{color:#e5e5e5;text-decoration:none;font-weight:600;font-size:.92rem}
 .reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}.js .reveal{opacity:0;transform:translateY(14px)}.js .reveal.in{opacity:1;transform:none}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
@@ -122,14 +125,15 @@ footer{background:var(--night);color:#a3a3a3;padding:3rem 0;border-top:1px solid
 <section id="contact" class="contact"><div class="wrap contact-grid reveal">
 <div><p class="eyebrow">Start here</p><h2>Tell us about the book.</h2>
 <p class="lead">Send a short note about the manuscript, who it is for, and which package you are considering. Your message goes directly to Brian at <a href="mailto:brian@swingarmstudios.com">brian@swingarmstudios.com</a>.</p>
-<p class="lead">No pressure and no royalty pitch. If Firstsong is not the right fit, we will say so plainly.</p></div>
+<p class="lead">No pressure and no royalty pitch. If Firstsong is not the right fit, we will say so plainly.</p>
+<p class="lead">Brian reviews every book and idea for fit with Firstsong. An inquiry does not guarantee publication, and Firstsong may decline projects that are not a fit for the house.</p></div>
 <form id="inquiry" action="/api/contact" method="post" novalidate>
 <label>Your name <input name="name" autocomplete="name" maxlength="100" required placeholder="Jane Author"></label>
 <label>Email <input name="email" type="email" autocomplete="email" maxlength="200" required placeholder="jane@example.com"></label>
 <label>Phone (optional) <input name="phone" type="tel" autocomplete="tel" maxlength="40" placeholder="(555) 555-5555"></label>
 <label>Package you are considering <select name="package" id="package" required><option value="">Choose one</option><option>First Light — $999</option><option>Sunrise — $1,999</option><option>Full Dawn — $3,499</option><option>From the Pulpit — $4,999</option><option>From the Pulpit — Wesleyan pastor rate $2,499</option><option>Not sure yet</option></select></label>
-<label class="full">Manuscript status (optional) <input name="manuscript" maxlength="200" placeholder="Finished draft, sermon series, outline, idea…"></label>
-<label class="full">About your book <textarea name="message" maxlength="5000" required placeholder="What is the book about, who is it for, and where does the manuscript stand?"></textarea></label>
+<label class="full">Where is your project today? <select name="manuscript" required><option value="">Choose the current stage</option><option>Finished manuscript</option><option>Rough draft</option><option>Sermons or sermon series</option><option>Idea or outline</option><option>Other or not sure</option></select></label>
+<label class="full">About your book or idea and its message <textarea name="message" maxlength="5000" minlength="10" required placeholder="What is it about, what message does it share, and who is it for?"></textarea></label>
 <div class="hp" aria-hidden="true"><label>Company website <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="form-note">By sending this form, you agree we may reply about your inquiry. See our <a href="/privacy">privacy policy</a>. Please do not send a full manuscript or payment details here.</p>
 <button class="btn btn-primary" id="send" type="submit">Send inquiry</button>
@@ -137,6 +141,12 @@ footer{background:var(--night);color:#a3a3a3;padding:3rem 0;border-top:1px solid
 </form>
 </div></section>
 </main>
+<dialog id="successDialog" class="success-dialog" aria-labelledby="successTitle" aria-describedby="successDescription">
+<p class="eyebrow">Firstsong</p>
+<h2 id="successTitle">Thanks for your submission.</h2>
+<p id="successDescription">Your message was sent to Firstsong.</p>
+<button class="btn btn-dark" id="successClose" type="button" autofocus>Close</button>
+</dialog>
 <footer><div class="wrap foot">
 <div><span class="brand-name">Firstsong</span><p>© <span id="year">2026</span> Firstsong, a publishing house under Convergent Consulting Group, LLC.<br>Publishing ideas that would have stayed silent.</p></div>
 <nav class="foot-links" aria-label="Footer"><a href="#packages">Packages</a><a href="#from-the-pulpit">From the Pulpit</a><a href="#contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav>
@@ -148,14 +158,19 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 else{reveals.forEach(el=>el.classList.add('in'));}
 document.querySelectorAll('[data-package]').forEach(a=>a.addEventListener('click',()=>{const s=document.getElementById('package');if(s)s.value=a.dataset.package;}));
 const form=document.getElementById('inquiry'),statusEl=document.getElementById('status'),sendBtn=document.getElementById('send');
+const successDialog=document.getElementById('successDialog'),successClose=document.getElementById('successClose');
+successClose.addEventListener('click',()=>successDialog.close());
+successDialog.addEventListener('close',()=>sendBtn.focus());
+successDialog.addEventListener('click',event=>{const rect=successDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)successDialog.close();});
 form.addEventListener('submit',async event=>{event.preventDefault();statusEl.className='status';statusEl.textContent='';
-if(!form.checkValidity()){statusEl.className='status err';statusEl.textContent='Please complete your name, a valid email, a package, and a short note about your book.';form.reportValidity();return;}
+if(!form.checkValidity()){statusEl.className='status err';statusEl.textContent='Please complete your name, a valid email, a package, your project stage, and a short description of your book or idea.';form.reportValidity();return;}
 sendBtn.disabled=true;sendBtn.textContent='Sending…';
 try{const data=Object.fromEntries(new FormData(form).entries());
 const res=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
 const out=await res.json().catch(()=>({}));
-if(!res.ok||out.ok===false)throw new Error(out.error||'send failed');
-form.reset();statusEl.className='status ok';statusEl.textContent='Thank you — your inquiry was sent. Brian will reply by email.';
+if(!res.ok||out.ok!==true)throw new Error(out.error||'send failed');
+form.reset();statusEl.className='status ok';statusEl.textContent='Your message was sent to Firstsong.';
+if(typeof successDialog.showModal==='function')successDialog.showModal();
 }catch(err){statusEl.className='status err';statusEl.textContent='Your inquiry could not be sent just now. Please email brian@swingarmstudios.com directly.';}
 finally{sendBtn.disabled=false;sendBtn.textContent='Send inquiry';}});
 </script>

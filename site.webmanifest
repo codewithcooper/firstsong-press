@@ -1,0 +1,19 @@
+{
+  "name": "Firstsong",
+  "short_name": "Firstsong",
+  "description": "Publishing ideas that would have stayed silent.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "/assets/firstsong-sun.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

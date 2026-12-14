@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
-const site = 'https://firstsong-press.vercel.app';
+const site = 'https://www.firstsongpress.com';
 const read = path => readFileSync(new URL(path, root), 'utf8');
 const pages = [
   { path: '/', file: 'index.html' },

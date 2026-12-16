@@ -344,5 +344,5 @@ test('responsive header and controls avoid known intermediate-width overflow mec
   assert.match(home,/\.btn-nav\{[^}]*flex-shrink:0/);
   assert.match(home,/\.contact-grid>\*,\.pulpit>\*,\.split>\*,form>\*\{min-width:0\}/);
   assert.match(home,/input,select,textarea\{width:100%;min-width:0;max-width:100%/);
-  assert.match(home,/@media\(max-width:680px\)\{[^}]*\.nav\{[^}]*flex-wrap:nowrap/);
+  assert.match(home,/@media\(max-width:680px\)[\s\S]*?\.nav\{gap:\.8rem;min-height:60px;flex-wrap:nowrap/);
 });

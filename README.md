@@ -18,3 +18,12 @@ The author website is included in Sunrise and above; the $29/month website maint
 ## Configuration
 
 Required Vercel environment variable: `RESEND_API_KEY` (provided by the Resend integration; never commit it). Optional overrides: `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. Defaults deliver inquiries to brian@swingarmstudios.com from firstsong@swingarmstudios.com, with the sender as reply-to.
+
+
+## Milestone log
+
+### 2026-12-17: invisible spam controls and Christian publishing SEO
+
+Added server-enforced silent spam handling for the existing contact form: honeypot, a best-effort three-second minimum fill time, and conservative link/marketing-pitch filtering. The existing five-per-hour per-IP in-memory limit remains best-effort because serverless instances do not share memory. Missing or malformed timestamps do not block submissions.
+
+Updated homepage metadata and existing visible copy to describe Christian book publishing, sermon-to-book projects, and devotional publishing while retaining Firstsong's broader author audience, flat-fee packages, and author ownership model. No new landing page, paid service, account, key, or secret was added.

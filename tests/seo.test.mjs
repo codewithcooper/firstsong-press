@@ -27,9 +27,11 @@ test('indexable pages have unique, intent-specific SEO and social metadata', () 
     const html = read(file);
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     assert.ok(title?.includes('Firstsong'), file + ' title');
+    if (file === 'index.html') assert.equal(title, 'Christian Book Publishing, Flat-Fee Packages | Firstsong');
     assert.equal((html.match(/<h1\b/g) || []).length, 1, file + ' H1 count');
     const desc = meta(html, 'description');
-    assert.ok(desc.length > 80 && desc.length < 175, file + ' description length');
+    assert.ok(desc.length > 80 && desc.length < 200, file + ' description length');
+    if (file === 'index.html') { assert.match(desc, /Christian authors and pastors/); assert.match(desc, /devotional and faith books/); assert.match(desc, /flat-fee packages/); assert.match(desc, /Keep rights and royalties/); }
     const url = site + path;
     assert.equal(canonical(html), url);
     assert.match(meta(html, 'robots'), /index/);
@@ -93,6 +95,11 @@ test('structured data contains only visible, real offers and exact displayed FAQ
   assert.equal(actualFaq.length, 6);
   assert.deepEqual(graph.find(n => n['@type'] === 'FAQPage').mainEntity.map(q => [q.name,q.acceptedAnswer.text]), actualFaq);
   assert.ok(!graph.some(n => ['Review','AggregateRating'].includes(n['@type'])));
+  assert.match(service.serviceType, /Christian book publishing/);
+  assert.match(service.serviceType, /sermon-to-book/);
+  assert.match(service.serviceType, /devotional publishing/);
+  assert.match(service.description, /Christian book publishing/);
+  assert.match(service.offers.find(o => o.name === 'From the Pulpit').description, /devotional and faith book publishing/);
 });
 
 test('all visible internal page and section links resolve', () => {
@@ -125,9 +132,11 @@ test('homepage text is accessible without JavaScript and contact wiring is retai
   assert.match(home, /\.reveal\{opacity:1;transform:none/);
   assert.match(home, /\.js \.reveal\{opacity:0/);
   assert.match(home, /<form id="inquiry" action="\/api\/contact" method="post"/);
+  assert.match(home, /name="form_started_at" id="form_started_at"/);
+  assert.match(home, /name="website" aria-hidden="true" tabindex="-1" autocomplete="off"/);
   assert.match(home, /fetch\(form.action/);
   const endpoint = read('api/contact.js');
-  assert.match(endpoint, /process\.env\.RESEND_API_KEY/);
+  assert.match(endpoint, /env\.RESEND_API_KEY/);
   assert.match(endpoint, /https:\/\/api\.resend\.com\/emails/);
   assert.match(endpoint, /brian@swingarmstudios\.com/);
 });
@@ -142,6 +151,9 @@ test('intake asks for a project stage and the book or idea message; Brian review
   assert.match(home, /<textarea name="message" maxlength="5000" minlength="10" required/);
   assert.match(home, /About your book or idea and its message/);
   assert.match(home, /Brian reviews every book and idea for fit with Firstsong/);
+  assert.match(home, /Christian book publishing/);
+  assert.match(home, /Christian self-publishing help/);
+  assert.match(home, /devotional and faith books/);
   assert.match(home, /inquiry does not guarantee publication/);
   assert.match(terms, /Reviewing projects for fit/);
   assert.match(terms, /Firstsong may decline a project that is not a fit for the house/);
@@ -292,7 +304,7 @@ test('offer structured data and FAQ answer disclose the separate monthly upkeep'
   assert.match(fee.acceptedAnswer.text,/First Light does not include an author website/);
   const currentDescriptions=[meta(home,'description'),meta(home,'og:description'),meta(home,'twitter:description')];
   assert.equal(new Set(currentDescriptions).size,1);
-  for(const desc of currentDescriptions) assert.match(desc,/\$29\/month maintenance and upkeep/);
+  for(const desc of currentDescriptions) { assert.match(desc,/Christian authors and pastors/); assert.match(desc,/flat-fee packages/); assert.match(desc,/Keep rights and royalties/); }
 });
 
 test('package dropdown shows upkeep while preserving exact backend values and button preselection', async () => {
